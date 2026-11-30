@@ -1,0 +1,11 @@
+.git
+.claude
+.mcp.json
+.npmrc
+.env*
+node_modules
+vendor
+public/build
+public/hot
+database/*.sqlite
+storage/logs/*.log
