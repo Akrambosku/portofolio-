@@ -41,4 +41,5 @@ ENV PORT=80 \
     SESSION_DRIVER=array \
     QUEUE_CONNECTION=sync
 USER www-data
-CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
+# Ignore database-backed Vercel project defaults for this stateless portfolio.
+CMD ["sh", "-c", "export SESSION_DRIVER=array CACHE_STORE=array QUEUE_CONNECTION=sync; exec frankenphp run --config /etc/caddy/Caddyfile"]
