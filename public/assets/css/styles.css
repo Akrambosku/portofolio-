@@ -1,0 +1,28 @@
+/* Custom page styles; layout and utility classes are provided by Tailwind. */
+:root { color-scheme: dark; }
+    html { scroll-padding-top: 6rem; }
+    body { background-color: #020617; }
+    ::selection { background: rgba(34,211,238,.3); color: #ecfeff; }
+    .grid-glow { background-image: linear-gradient(rgba(148,163,184,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.045) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(to bottom, black, transparent 85%); }
+    .gradient-text { background: linear-gradient(100deg, #67e8f9 0%, #34d399 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .filter-btn[aria-pressed="true"] { color: #020617; background: #67e8f9; border-color: #67e8f9; }
+    .project-card[hidden] { display: none; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } .contribution-pacman { visibility: hidden; } .pacman-food { animation: none !important; } }
+
+/* Reusable badges, links, and contact cards. */
+.skill-pill { border: 1px solid rgba(148,163,184,.12); border-radius: 9999px; background: rgba(2,6,23,.65); padding: .375rem .75rem; color: #94a3b8; font: 500 .72rem 'JetBrains Mono', monospace; }
+    .tech-tag { border-radius: .375rem; background: rgba(148,163,184,.08); padding: .3rem .55rem; color: #94a3b8; font: 400 .68rem 'JetBrains Mono', monospace; }
+    .project-link { display: inline-flex; align-items: center; gap: .4rem; color: #94a3b8; font-size: .75rem; transition: color .2s; }
+    .project-link:hover { color: #a5f3fc; }
+    .contact-card { display: flex; align-items: center; gap: 1rem; border: 1px solid rgba(255,255,255,.07); border-radius: 1rem; background: #0f172a; padding: 1rem; transition: border-color .2s, transform .2s; }
+    .contact-card:hover { transform: translateY(-2px); border-color: rgba(103,232,249,.25); }
+.contribution-route { fill: none; stroke: none; }
+.pacman-food { fill: #30a14e; animation: pacman-food-eaten 22s steps(1, end) infinite; }
+.pacman-food-1 { animation-delay: .57s; }
+.pacman-food-2 { animation-delay: 3.84s; }
+.pacman-food-3 { animation-delay: 6.87s; }
+.pacman-food-4 { animation-delay: 10.14s; }
+.pacman-food-5 { animation-delay: 13.17s; }
+.pacman-food-6 { animation-delay: 16.45s; }
+.pacman-food-7 { animation-delay: 19.47s; }
+@keyframes pacman-food-eaten { 0%, .05% { fill: #30a14e; } .1%, 99% { fill: #020617; } 100% { fill: #30a14e; } }
