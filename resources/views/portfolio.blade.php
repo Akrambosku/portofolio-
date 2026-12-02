@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#020617">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="The portfolio of liludean, an Informatics Engineering student and aspiring software engineer.">
   <title>liludean — Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">

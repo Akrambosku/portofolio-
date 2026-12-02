@@ -1,7 +1,7 @@
 /* Custom page styles; layout and utility classes are provided by Tailwind. */
 :root { color-scheme: dark; }
     html { scroll-padding-top: 6rem; }
-    body { background-color: #020617; }
+    body { background-color: #000000; }
     ::selection { background: rgba(34,211,238,.3); color: #ecfeff; }
     .grid-glow { background-image: linear-gradient(rgba(148,163,184,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.045) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(to bottom, black, transparent 85%); }
     .gradient-text { background: linear-gradient(100deg, #67e8f9 0%, #34d399 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
