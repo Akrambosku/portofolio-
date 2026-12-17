@@ -40,6 +40,7 @@
         <a class="text-sm text-slate-400 transition hover:text-cyan-200" href="#contact">Contact</a>
         <a class="text-sm text-slate-400 transition hover:text-cyan-200" href="#github">GitHub</a>
         <a class="text-sm text-cyan-300 transition hover:text-cyan-200" href="{{ route('pesan.create') }}">Form Pesanan</a>
+        <a class="text-sm text-emerald-300 transition hover:text-emerald-200" href="{{ route('api.explorer') }}">API Explorer</a>
       </div>
       <button id="download-cv" class="hidden items-center gap-2 rounded-lg border border-cyan-300/30 px-4 py-2 text-sm font-medium text-cyan-100 transition hover:border-cyan-200 hover:bg-cyan-300/10 sm:inline-flex" type="button">
         <i data-lucide="download" class="h-4 w-4" aria-hidden="true"></i> Download CV
@@ -57,6 +58,7 @@
         <a class="mobile-link rounded-md px-3 py-2 text-sm text-slate-300 hover:bg-white/5" href="#contact">Contact</a>
         <a class="mobile-link rounded-md px-3 py-2 text-sm text-slate-300 hover:bg-white/5" href="#github">GitHub</a>
         <a class="mobile-link rounded-md px-3 py-2 text-sm text-cyan-300 hover:bg-white/5" href="{{ route('pesan.create') }}">Form Pesanan</a>
+        <a class="mobile-link rounded-md px-3 py-2 text-sm text-emerald-300 hover:bg-white/5" href="{{ route('api.explorer') }}">API Explorer</a>
         <button id="download-cv-mobile" class="mt-2 inline-flex items-center justify-center gap-2 rounded-lg border border-cyan-300/30 px-4 py-2 text-sm font-medium text-cyan-100 sm:hidden" type="button"><i data-lucide="download" class="h-4 w-4" aria-hidden="true"></i> Download CV</button>
       </div>
     </div>

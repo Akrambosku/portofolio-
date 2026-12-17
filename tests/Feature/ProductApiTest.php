@@ -89,4 +89,12 @@ class ProductApiTest extends TestCase
             'id' => $product->id,
         ]);
     }
+
+    public function test_api_explorer_page_is_accessible(): void
+    {
+        $this->get('/api-explorer')
+            ->assertOk()
+            ->assertSee('API Explorer')
+            ->assertSee('/api/products');
+    }
 }

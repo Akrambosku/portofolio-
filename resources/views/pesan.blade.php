@@ -26,6 +26,9 @@
       <a href="{{ route('portfolio') }}" class="font-mono text-xs uppercase tracking-widest text-cyan-300 hover:text-cyan-200">
         ← Kembali ke Beranda
       </a>
+      <a href="{{ route('api.explorer') }}" class="font-mono text-xs uppercase tracking-widest text-emerald-300 hover:text-emerald-200">
+        API Explorer →
+      </a>
       <span class="font-mono text-xs text-slate-500">Praktikum Pertemuan 12 · API</span>
     </div>
   </header>
