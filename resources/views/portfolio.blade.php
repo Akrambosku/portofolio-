@@ -39,6 +39,7 @@
         <a class="text-sm text-slate-400 transition hover:text-cyan-200" href="#experience">Experience</a>
         <a class="text-sm text-slate-400 transition hover:text-cyan-200" href="#contact">Contact</a>
         <a class="text-sm text-slate-400 transition hover:text-cyan-200" href="#github">GitHub</a>
+        <a class="text-sm text-cyan-300 transition hover:text-cyan-200" href="{{ route('pesan.create') }}">Form Pesanan</a>
       </div>
       <button id="download-cv" class="hidden items-center gap-2 rounded-lg border border-cyan-300/30 px-4 py-2 text-sm font-medium text-cyan-100 transition hover:border-cyan-200 hover:bg-cyan-300/10 sm:inline-flex" type="button">
         <i data-lucide="download" class="h-4 w-4" aria-hidden="true"></i> Download CV
@@ -55,10 +56,19 @@
         <a class="mobile-link rounded-md px-3 py-2 text-sm text-slate-300 hover:bg-white/5" href="#experience">Experience</a>
         <a class="mobile-link rounded-md px-3 py-2 text-sm text-slate-300 hover:bg-white/5" href="#contact">Contact</a>
         <a class="mobile-link rounded-md px-3 py-2 text-sm text-slate-300 hover:bg-white/5" href="#github">GitHub</a>
+        <a class="mobile-link rounded-md px-3 py-2 text-sm text-cyan-300 hover:bg-white/5" href="{{ route('pesan.create') }}">Form Pesanan</a>
         <button id="download-cv-mobile" class="mt-2 inline-flex items-center justify-center gap-2 rounded-lg border border-cyan-300/30 px-4 py-2 text-sm font-medium text-cyan-100 sm:hidden" type="button"><i data-lucide="download" class="h-4 w-4" aria-hidden="true"></i> Download CV</button>
       </div>
     </div>
   </header>
+
+  @if ($suhu !== null)
+    <div id="weather-banner" class="border-b border-cyan-300/20 bg-cyan-950/40 px-5 py-2.5 text-center text-sm text-cyan-100" role="status">
+      <span class="font-mono text-xs uppercase tracking-wider text-cyan-300">Open-Meteo</span>
+      <span class="mx-2 text-slate-600">|</span>
+      Cuaca Jakarta saat ini: <span class="font-semibold text-white">{{ $suhu }} °C</span>
+    </div>
+  @endif
 
   <main>
     <!-- Hero: introduction and primary links -->

@@ -1,0 +1,252 @@
+{
+  "info": {
+    "name": "souvenirparmad-api",
+    "description": "Postman collection untuk Modul Praktikum Pertemuan 12 (API Pihak Ketiga & REST API Produk).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Unit 1 - API Pihak Ketiga",
+      "item": [
+        {
+          "name": "GET Provinces (emsifa)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://emsifa.github.io/api-wilayah-indonesia/api/provinces.json",
+              "protocol": "https",
+              "host": ["emsifa", "github", "io"],
+              "path": ["api-wilayah-indonesia", "api", "provinces.json"]
+            }
+          }
+        },
+        {
+          "name": "GET Regencies Aceh (emsifa)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://emsifa.github.io/api-wilayah-indonesia/api/regencies/11.json",
+              "protocol": "https",
+              "host": ["emsifa", "github", "io"],
+              "path": ["api-wilayah-indonesia", "api", "regencies", "11.json"]
+            }
+          }
+        },
+        {
+          "name": "GET Cuaca Jakarta (Open-Meteo)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.open-meteo.com/v1/forecast?latitude=-6.21&longitude=106.85&current=temperature_2m,wind_speed_10m",
+              "protocol": "https",
+              "host": ["api", "open-meteo", "com"],
+              "path": ["v1", "forecast"],
+              "query": [
+                { "key": "latitude", "value": "-6.21" },
+                { "key": "longitude", "value": "106.85" },
+                { "key": "current", "value": "temperature_2m,wind_speed_10m" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Form Pesanan (/pesan)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pesan",
+              "host": ["{{baseUrl}}"],
+              "path": ["pesan"]
+            }
+          }
+        },
+        {
+          "name": "GET Kota by Provinsi (/pesan/kota/11)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pesan/kota/11",
+              "host": ["{{baseUrl}}"],
+              "path": ["pesan", "kota", "11"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unit 2 & 3 - Products REST API",
+      "item": [
+        {
+          "name": "1. GET /api/products (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
+            }
+          }
+        },
+        {
+          "name": "2. GET /api/products/1 (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "1"]
+            }
+          }
+        },
+        {
+          "name": "3. GET /api/products/9999 (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/9999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "9999"]
+            }
+          }
+        },
+        {
+          "name": "4. POST /api/products - Body A (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tumbler Paramadina\",\n  \"price\": 95000,\n  \"stock\": 25,\n  \"description\": \"Tumbler 500 ml\"\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
+            }
+          }
+        },
+        {
+          "name": "5. POST /api/products - Body B Invalid (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"price\": \"abc\"\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
+            }
+          }
+        },
+        {
+          "name": "6. PUT /api/products/1 - Body C (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 90000\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "1"]
+            }
+          }
+        },
+        {
+          "name": "7. DELETE /api/products/1 (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "1"]
+            }
+          }
+        },
+        {
+          "name": "8. GET /api/products?search=kaos (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?search=kaos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"],
+              "query": [
+                { "key": "search", "value": "kaos" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "9. GET /api/products?search=tidakada (200 empty)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?search=tidakada",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"],
+              "query": [
+                { "key": "search", "value": "tidakada" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
